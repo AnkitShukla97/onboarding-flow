@@ -21,7 +21,7 @@ A React + TypeScript onboarding application with login, multi-step onboarding, R
 - Redux Toolkit + React-Redux
 - Formik
 - React Router v7
-- Tailwind CSS v4
+- Tailwind CSS
 
 ## Getting Started
 

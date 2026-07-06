@@ -24,11 +24,6 @@ export interface OnboardingState {
   paymentInfo: PaymentInfo
 }
 
-export const VALID_CREDENTIALS = {
-  username: 'user123',
-  password: 'password123',
-} as const
-
 export const ONBOARDING_STEPS = [
   { step: 1, title: 'Personal Profile', path: '/onboarding/profile' },
   { step: 2, title: 'Favorite Songs', path: '/onboarding/songs' },

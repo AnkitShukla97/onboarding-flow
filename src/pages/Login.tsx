@@ -1,43 +1,41 @@
-import { useState, useEffect, type FormEvent } from 'react'
-import { useNavigate, Navigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '../store/hooks'
-import { login } from '../store/slices/authSlice'
-import { VALID_CREDENTIALS } from '../types'
+import { useState, type FormEvent } from "react";
+import { useNavigate, Navigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { login } from "../store/slices/authSlice";
 
 export default function Login() {
-  const navigate = useNavigate()
-  const dispatch = useAppDispatch()
-  const { isAuthenticated } = useAppSelector((state) => state.auth)
-  const { isCompleted } = useAppSelector((state) => state.onboarding)
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { isAuthenticated } = useAppSelector((state) => state.auth);
+  const { isCompleted } = useAppSelector((state) => state.onboarding);
 
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate(isCompleted ? '/home' : '/onboarding/profile', { replace: true })
-    }
-  }, [isAuthenticated, isCompleted, navigate])
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   if (isAuthenticated) {
-    return <Navigate to={isCompleted ? '/home' : '/onboarding/profile'} replace />
+    return (
+      <Navigate to={isCompleted ? "/home" : "/onboarding/profile"} replace />
+    );
   }
 
   const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    setError('')
+    e.preventDefault();
+    setError("");
 
-    if (
-      username === VALID_CREDENTIALS.username &&
-      password === VALID_CREDENTIALS.password
-    ) {
-      dispatch(login(username))
-      navigate(isCompleted ? '/home' : '/onboarding/profile')
-    } else {
-      setError('Invalid username or password. Try user123 / password123')
+    if (!username.trim()) {
+      setError("Username is required.");
+      return;
     }
-  }
+
+    if (!password) {
+      setError("Password is required.");
+      return;
+    }
+
+    dispatch(login(username.trim()));
+    navigate(isCompleted ? "/home" : "/onboarding/profile");
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
@@ -99,9 +97,10 @@ export default function Login() {
         </form>
 
         <p className="text-center text-gray-400 text-sm mt-6">
-          Demo credentials: <strong>user123</strong> / <strong>password123</strong>
+          Demo credentials: <strong>user123</strong> /{" "}
+          <strong>password123</strong>
         </p>
       </div>
     </div>
-  )
+  );
 }
