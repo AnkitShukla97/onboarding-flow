@@ -4,7 +4,7 @@ A React + TypeScript onboarding application with login, multi-step onboarding, R
 
 ## Features
 
-- **Login** — Front-end authentication with demo credentials (`user123` / `password123`)
+- **Login** — Front-end authentication
 - **4-Step Onboarding**
   1. Personal Profile (name, age, email, profile picture)
   2. Favorite Songs (dynamic list with Formik)
@@ -29,34 +29,6 @@ A React + TypeScript onboarding application with login, multi-step onboarding, R
 npm install
 npm run dev
 ```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Demo Credentials
-
-| Field    | Value         |
-|----------|---------------|
-| Username | `user123`     |
-| Password | `password123` |
-
-## Project Structure
-
-```
-src/
-├── components/       # Reusable UI (ProtectedRoute, OnboardingLayout, etc.)
-├── pages/            # Login, Home, and onboarding step pages
-├── store/            # Redux store, slices, and typed hooks
-├── types/            # TypeScript interfaces and constants
-└── utils/            # localStorage helpers
-```
-
-## Scripts
-
-| Command         | Description              |
-|-----------------|--------------------------|
-| `npm run dev`   | Start development server |
-| `npm run build` | Production build         |
-| `npm run preview` | Preview production build |
 
 ## Persistence Behavior
 
